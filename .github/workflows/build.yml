@@ -1,0 +1,28 @@
+name: ESP32 Bluetooth Firmware
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build firmware
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.0.6
+          target: esp32
+          path: '.'
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: ESP32-Bluetooth-Firmware
+          path: |
+            build/**/*.bin
+            build/flash_args
+            build/flasher_args.json
